@@ -1,0 +1,10 @@
+# Enable URL rewriting for Apache
+RewriteEngine On
+RewriteBase /
+# If the request is to an existing file or directory, serve it directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Otherwise route to public/index.php
+RewriteRule ^ index.php [L,QSA]

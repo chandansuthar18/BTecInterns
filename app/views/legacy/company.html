@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Landing Page</title>
+    <link rel="stylesheet" href="/public/css/htdocs/home.css"> <!-- Link to external CSS file -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: #011c38">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#"><i class="bi bi-duffle"></i> SIBA</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse me-auto" id="navbarSupportedContent">
+                    <ul class="navbar-nav d-flex w-100 justify-content-center mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student.html">Student</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="company.html">Company</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contactus.html">Contact Us</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex gap-3 justify-content-center align-items-center">
+                        <a href="login.html" class="login-btn"> Login</a>
+                        <a href="signup.html" class="register-btn"> Register </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- slider show code  -->
+    <div class="image-slider">
+        <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="caption-one">
+                    <h3>Internship Program Overview</h3>
+                    <p>
+                        Diverse internships offer hands-on experience, letting you apply
+                        knowledge in real-world settings and explore various career
+                        paths.
+                    </p>
+                    <button>Learn More</button>
+                </div>
+                <div class="carousel-item active">
+                    <div class=".image-wrapper">
+                        <img id="slider-image" src="/assets_home/pexels-fauxels-3184306.jpg" class="d-block w-100"
+                            alt="..." />
+                        <div class="overlay"></div>
+                    </div>
+                    <!-- <div class="carousel-caption caption d-none  d-md-block">
+        <h3>Internship Program Overview</h3>
+        <p>Diverse internships offer hands-on experience, letting you apply knowledge in real-world settings and explore various career paths.</p>
+        <button>Learn More</button>
+      </div> -->
+                </div>
+                <div class="carousel-item">
+                    <div class=".image-wrapper">
+                        <img id="slider-image" src="/assets_home/pexels-fauxels-3182781.jpg" class="d-block w-100"
+                            alt="..." />
+                        <div class="overlay"></div>
+                    </div>
+                    <!-- <div class="carousel-caption caption d-none  d-md-block">
+        <h3>Internship Program Overview</h3>
+        <p>Diverse internships offer hands-on experience, letting you apply knowledge in real-world settings and explore various career paths.</p>
+        <button>Learn More</button>
+      </div> -->
+                </div>
+                <div class="carousel-item">
+                    <div class=".image-wrapper">
+                        <img id="slider-image" src="/assets_home/pexels-fauxels-3182773.jpg" class="d-block w-100"
+                            alt="..." />
+                        <div class="overlay"></div>
+                    </div>
+                    <!-- <div class="carousel-caption caption d-none  d-md-block">
+        <h3>Internship Program Overview</h3>
+        <p>Diverse internships offer hands-on experience, letting you apply knowledge in real-world settings and explore various career paths.</p>
+        <button>Learn More</button>
+      </div> -->
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+    <!-- slider show code end -->
+  <section class="stats">
+    <h2>Our Statistics</h2>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-3">
+          <div class="stat-box">Job Offers</div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-box">Registered Companies</div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-box">CVs / Resumes</div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-box">Daily Letters</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ About Section -->
+  <div class="pagef">
+    <h1>About Us</h1>
+    <div class="third">
+      <img src="images/web5.png" alt="About Image" />
+      <p>
+        Welcome to Btec Software House, your gateway to hands-on learning and career growth! We believe in empowering the next generation of professionals through real-world experiences in a dynamic and supportive environment. Our internships bridge the gap between academics and practical application.
+      </p>
+    </div>
+
+    <!-- ✅ Internship Header -->
+    <div class="header-bar">Company Internship Posts</div>
+
+    <!-- ✅ Job Cards -->
+    <div class="container">
+      <!-- Repeatable Job Card -->
+      <div class="job-card">
+        <span class="time-badge">10 min ago</span>
+        <div class="job-header">
+          <img src="images/web5.png" class="company-logo" alt="Company Logo" />
+          <div>
+            <h5>Web Developer</h5>
+            <p class="mb-0">Bauch, Schuppe and Schulist Co</p>
+          </div>
+        </div>
+        <div class="job-details mt-3">
+          <span><i class="fa-solid fa-briefcase"></i> Hotels & Tourism</span>
+          <span><i class="fa-solid fa-clock"></i> Full Time</span>
+          <span><i class="fa-solid fa-money-bill"></i> $40000-$42000</span>
+          <span><i class="fa-solid fa-location-dot"></i> New York, USA</span>
+        </div>
+        <div class="job-footer">
+          <i class="fa-regular fa-bookmark save-job"></i>
+          <button class="apply-btn">Job Details</button>
+        </div>
+      </div>
+
+      <!-- You can copy and repeat the .job-card for more job listings -->
+
+    </div>
+
+    <!-- ✅ Company Form -->
+    <div class="form-container mt-5">
+      <h2 class="form-title">Company Form</h2>
+      <form class="form">
+        <label for="company-name">Company Name</label>
+        <input type="text" id="company-name" class="input" placeholder="Enter company name" />
+
+        <div class="row">
+          <div class="column">
+            <label for="website">Website</label>
+            <input type="text" id="website" class="input" placeholder="Enter website" />
+          </div>
+          <div class="column">
+            <label for="city">City</label>
+            <input type="text" id="city" class="input" placeholder="Enter city" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="column">
+            <label for="email">Email</label>
+            <input type="email" id="email" class="input" placeholder="Enter email address" />
+          </div>
+          <div class="column">
+            <label for="state">State</label>
+            <input type="text" id="state" class="input" placeholder="Enter state" />
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </div>
+  </div>
+
+    <div class="container-fluid w-100">
+
+    <!-- Footer -->
+    <footer class="text-center text-lg-start text-white" style="background-color: #1c2331">
+      <!-- Section: Social media -->
+      <section class="d-flex justify-content-between p-4" style="background-color: #6351ce">
+        <!-- Left -->
+        <div class="me-5">
+          <span>Get connected with us on social networks:</span>
+        </div>
+        <!-- Left -->
+
+        <!-- Right -->
+        <div>
+          <a href="" class="text-white me-4">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="" class="text-white me-4">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="" class="text-white me-4">
+            <i class="fab fa-google"></i>
+          </a>
+          <a href="" class="text-white me-4">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="" class="text-white me-4">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="" class="text-white me-4">
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+        <!-- Right -->
+      </section>
+      <!-- Section: Social media -->
+
+      <!-- Section: Links  -->
+      <section class="">
+        <div class="container text-center text-md-start mt-5">
+          <!-- Grid row -->
+          <div class="row mt-3">
+            <!-- Grid column -->
+            <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+              <!-- Content -->
+              <h6 class="text-uppercase fw-bold">Company name</h6>
+              <hr class="mb-4 mt-0 d-inline-block mx-auto"
+                style="width: 60px; background-color: #7c4dff; height: 2px" />
+              <p>
+                Here you can use rows and columns to organize your footer
+                content. Lorem ipsum dolor sit amet, consectetur adipisicing
+                elit.
+              </p>
+            </div>
+            <!-- Grid column -->
+
+            <!-- Grid column -->
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+              <!-- Links -->
+              <h6 class="text-uppercase fw-bold">Products</h6>
+              <hr class="mb-4 mt-0 d-inline-block mx-auto"
+                style="width: 60px; background-color: #7c4dff; height: 2px" />
+              <p>
+                <a href="#!" class="text-white">MDBootstrap</a>
+              </p>
+              <p>
+                <a href="#!" class="text-white">MDWordPress</a>
+              </p>
+              <p>
+                <a href="#!" class="text-white">BrandFlow</a>
+              </p>
+              <p>
+                <a href="#!" class="text-white">Bootstrap Angular</a>
+              </p>
+            </div>
+            <!-- Grid column -->
+
+            <!-- Grid column -->
+            <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+              <!-- Links -->
+              <h6 class="text-uppercase fw-bold">Useful links</h6>
+              <hr class="mb-4 mt-0 d-inline-block mx-auto"
+                style="width: 60px; background-color: #7c4dff; height: 2px" />
+              <p>
+                <a href="#!" class="text-white">Your Account</a>
+              </p>
+              <p>
+                <a href="#!" class="text-white">Become an Affiliate</a>
+              </p>
+              <p>
+                <a href="#!" class="text-white">Shipping Rates</a>
+              </p>
+              <p>
+                <a href="#!" class="text-white">Help</a>
+              </p>
+            </div>
+            <!-- Grid column -->
+
+            <!-- Grid column -->
+            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+              <!-- Links -->
+              <h6 class="text-uppercase fw-bold">Contact</h6>
+              <hr class="mb-4 mt-0 d-inline-block mx-auto"
+                style="width: 60px; background-color: #7c4dff; height: 2px" />
+              <p><i class="fas fa-home mr-3"></i> New York, NY 10012, US</p>
+              <p><i class="fas fa-envelope mr-3"></i> info@example.com</p>
+              <p><i class="fas fa-phone mr-3"></i> + 01 234 567 88</p>
+              <p><i class="fas fa-print mr-3"></i> + 01 234 567 89</p>
+            </div>
+            <!-- Grid column -->
+          </div>
+          <!-- Grid row -->
+        </div>
+      </section>
+      <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2)">
+        © 2020 Copyright:
+        <a class="text-white" href="#">MDBootstrap.com</a>
+      </div>
+    </footer>
+  </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

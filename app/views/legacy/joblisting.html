@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Listings</title>
+    <link rel="stylesheet" href="/public/css/htdocs/home.css" />
+    <script defer src="/home.js"></script>
+  </head>
+  <body class="joblisting">
+    <div class="go-b-1">
+      <a href="student.html">back</a>
+    </div>
+  
+  <div class="body">
+    
+    <div class="main">
+      <div class="job-listings" id="jobListings">
+        <div class="sidebar-toggle">
+          <button class="e" id="sidebarToggle">
+            &#9776; Filters
+          </button>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="h3">
+          <h3>Filters</h3>
+          <button class="close-button">&times;</button>
+        </div>
+        <form id="filterForm">
+          <div class="over">
+            <h3 id="job-title">Job Title</h3>
+            <input
+              type="text"
+              name="jobTitle"
+              id="jobTitle"
+              placeholder="Job Title or Company"
+            />
+
+            <h3>Location</h3>
+            <select name="location" id="location">
+              <option value="">Choose City</option>
+              <option value="New York">New York</option>
+              <option value="Los Angeles">Los Angeles</option>
+            </select>
+
+            <h3>Category</h3>
+            <label
+              ><input type="radio" name="category" value="Commerce" />
+              Commerce</label
+            >
+            <label
+              ><input type="radio" name="category" value="Education" />
+              Education</label
+            >
+
+            <h3>Job Type</h3>
+            <label
+              ><input type="radio" name="jobType" value="Full Time" /> Full
+              Time</label
+            >
+            <label
+              ><input type="radio" name="jobType" value="Part Time" /> Part
+              Time</label
+            >
+
+            <h3>Experience Level</h3>
+            <label
+              ><input
+                type="radio"
+                name="experienceLevel"
+                value="No experience"
+              />
+              No experience</label
+            >
+            <label
+              ><input type="radio" name="experienceLevel" value="Fresher" />
+              Fresher</label
+            >
+
+            <h3>Date Posted</h3>
+            <label
+              ><input type="radio" name="datePosted" value="Last 24 Hours" />
+              Last 24 Hours</label
+            >
+            <label
+              ><input type="radio" name="datePosted" value="Last 7 Days" /> Last
+              7 Days</label
+            >
+
+            <h3>Salary Range</h3>
+            <input
+              type="range"
+              id="salaryMin"
+              min="0"
+              max="99999"
+              value="35000"
+            />
+            <input
+              type="range"
+              id="salaryMax"
+              min="0"
+              max="99999"
+              value="45000"
+            />
+            <p>Salary: $<span id="salaryDisplay">35000 - 45000</span></p>
+          </div>
+
+          <button class="submit" type="submit">Apply</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  </body>
+</html>

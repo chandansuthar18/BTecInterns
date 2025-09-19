@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SIBA Internship Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: #f1f5f9;
+            color: var(--text-primary);
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .notification-bell:hover {
+            background: var(--light-color);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .user-menu:hover {
+            background: var(--light-color);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            bottom: 0;
+            width: 280px;
+            background: white;
+            box-shadow: var(--shadow);
+            overflow-y: auto;
+            z-index: 999;
+        }
+
+        .nav-menu {
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: var(--light-color);
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        .nav-item.active {
+            background: #eff6ff;
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            margin-top: 80px;
+            padding: 2rem;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card.success {
+            border-left-color: var(--success-color);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--warning-color);
+        }
+
+        .stat-card.danger {
+            border-left-color: var(--danger-color);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-title {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .stat-icon.primary {
+            background: var(--primary-color);
+        }
+
+        .stat-icon.success {
+            background: var(--success-color);
+        }
+
+        .stat-icon.warning {
+            background: var(--warning-color);
+        }
+
+        .stat-icon.danger {
+            background: var(--danger-color);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-change {
+            font-size: 0.875rem;
+            color: var(--success-color);
+        }
+
+        /* Charts Section */
+        .charts-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Tables */
+        .table-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--light-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .search-box input {
+            border: none;
+            background: none;
+            outline: none;
+            width: 200px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--light-color);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        tr:hover {
+            background: var(--light-color);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+ 
+         .status-pending {
+             background: #fef3c7;
+             color: #92400e;
+         }
+ 
+         .status-active {
+             background: #d1fae5;
+             color: #065f46;
+         }
+ 
+         .status-approved {
+             background: #d1fae5;
+             color: #065f46;
+         }
+ 
+         .status-rejected {
+             background: #fee2e2;
+             color: #991b1b;
+         }
+         
+         .status-inactive {
+             background: #f3f4f6;
+             color: #6b7280;
+         }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-info {
+            background: #0dcaf0;
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .rating {
+            color: #fbbf24;
+            font-size: 0.875rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .filter-btn:hover {
+            background: var(--light-color);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        /* Text Colors */
+        .text-primary { color: var(--primary-color); }
+        .text-success { color: var(--success-color); }
+        .text-warning { color: var(--warning-color); }
+        .text-danger { color: var(--danger-color); }
+        
+        /* Responsive Sidebar Toggle */
+        .sidebar-toggle {
+            display: none;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 1024px) {
+            .sidebar-toggle {
+                display: block;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+ 
+            .sidebar.open {
+                transform: translateX(0);
+            }
+ 
+            .main-content {
+                margin-left: 0;
+            }
+ 
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+        }
+ 
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+ 
+            .header {
+                padding: 1rem;
+            }
+ 
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .table-container {
+                overflow-x: auto;
+            }
+            
+            table {
+                min-width: 600px;
+            }
+        }
+
+        /* Loading */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            border: 2px solid var(--border-color);
+            border-top: 2px solid var(--primary-color);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <img src="/public/assets/htdocs/images/Logo.jpg" alt="SIBA Logo">
+            <span>Admin Dashboard</span>
+        </div>
+        <div class="header-right">
+            <div class="notification-bell" id="notificationBell">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge" id="notificationCount">0</span>
+            </div>
+            <div class="user-menu" id="userMenu">
+                <img src="/public/assets/htdocs/images/Profile.jpg" alt="Admin" class="user-avatar">
+                <span>Admin</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="nav-menu">
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#students" class="nav-item" data-section="students">
+                <i class="fas fa-user-graduate"></i>
+                <span>Manage Students</span>
+            </a>
+            <a href="#internships" class="nav-item" data-section="internships">
+                <i class="fas fa-briefcase"></i>
+                <span>Internships</span>
+            </a>
+            <a href="#companies" class="nav-item" data-section="companies">
+                <i class="fas fa-building"></i>
+                <span>Companies</span>
+            </a>
+            <a href="#applications" class="nav-item" data-section="applications">
+                <i class="fas fa-file-alt"></i>
+                <span>Applications</span>
+            </a>
+            <a href="#reviews" class="nav-item" data-section="reviews">
+                <i class="fas fa-star"></i>
+                <span>Reviews</span>
+            </a>
+            <a href="#reports" class="nav-item" data-section="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reports</span>
+            </a>
+            <a href="#profile" class="nav-item" data-section="profile">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="page-header">
+                <h1 class="page-title">Dashboard Overview</h1>
+                <p class="page-subtitle">Monitor and manage the entire internship platform</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Students</span>
+                        <div class="stat-icon primary">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="totalStudents">0</div>
+                    <div class="stat-change">+12% from last month</div>
+                </div>
+
+                <div class="stat-card success">
+                    <div class="stat-header">
+                        <span class="stat-title">Active Internships</span>
+                        <div class="stat-icon success">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="activeInternships">0</div>
+                    <div class="stat-change">+8% from last month</div>
+                </div>
+
+                <div class="stat-card warning">
+                    <div class="stat-header">
+                        <span class="stat-title">Pending Approvals</span>
+                        <div class="stat-icon warning">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="pendingApprovals">0</div>
+                    <div class="stat-change">+5 new today</div>
+                </div>
+
+                <div class="stat-card danger">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Applications</span>
+                        <div class="stat-icon danger">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="totalApplications">0</div>
+                    <div class="stat-change">+15% from last month</div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Internship Trends</h3>
+                    </div>
+                    <canvas id="internshipChart" width="400" height="200"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Quick Stats</h3>
+                    </div>
+                    <div id="quickStats">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            Loading stats...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="table-section">
+                <div class="table-header">
+                    <h3 class="table-title">Recent Activity</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search activity...">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="recentActivityTable">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>User</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentActivityBody">
+                            <tr>
+                                <td colspan="5" class="loading">
+                                    <div class="spinner"></div>
+                                    Loading recent activity...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Students Section -->
+        <section id="students" class="content-section">
+            <div class="page-header">
+                <h1 class="page-title">Manage Students</h1>
+                <p class="page-subtitle">View and manage all registered students</p>
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <h3 class="table-title">All Students</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="studentSearch" placeholder="Search students...">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Registered</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr>
+                                <td colspan="6" class="loading">
+                                    <div class="spinner"></div>
+                                    Loading students...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Internships Section -->
+        <section id="internships" class="content-section">
+            <div class="page-header">
+                <h1 class="page-title">Manage Internships</h1>
+                <p class="page-subtitle">Review and approve internship postings</p>
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <h3 class="table-title">All Internships</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="internshipSearch" placeholder="Search internships...">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="internshipsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Company</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Posted</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="internshipsTableBody">
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    <div class="spinner"></div>
+                                    Loading internships...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Companies Section -->
+        <section id="companies" class="content-section">
+            <div class="page-header">
+                <h1 class="page-title">Manage Companies</h1>
+                <p class="page-subtitle">View all registered companies</p>
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <h3 class="table-title">All Companies</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="companySearch" placeholder="Search companies...">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="companiesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Company Name</th>
+                                <th>Contact Person</th>
+                                <th>Email</th>
+                                <th>Industry</th>
+                                <th>Internships</th>
+                                <th>Registered</th>
+                            </tr>
+                        </thead>
+                        <tbody id="companiesTableBody">
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    <div class="spinner"></div>
+                                    Loading companies...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Applications Section -->
+        <section id="applications" class="content-section">
+            <div class="page-header">
+                <h1 class="page-title">Manage Applications</h1>
+                <p class="page-subtitle">View all student applications</p>
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <h3 class="table-title">All Applications</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="applicationSearch" placeholder="Search applications...">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="applicationsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Internship</th>
+                                <th>Company</th>
+                                <th>Status</th>
+                                <th>Applied</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationsTableBody">
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    <div class="spinner"></div>
+                                    Loading applications...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="content-section">
+            <div class="page-header">
+                <h1 class="page-title">Manage Reviews</h1>
+                <p class="page-subtitle">Approve or reject student reviews</p>
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <h3 class="table-title">All Reviews</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="reviewSearch" placeholder="Search reviews...">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="approved">Approved</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="reviewsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Internship</th>
+                                <th>Company</th>
+                                <th>Rating</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviewsTableBody">
+                            <tr>
+                                <td colspan="8" class="loading">
+                                    <div class="spinner"></div>
+                                    Loading reviews...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="content-section">
+            <div class="page-header">
+                <h1 class="page-title">Reports & Analytics</h1>
+                <p class="page-subtitle">Detailed insights and analytics</p>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Monthly Statistics</h3>
+                    </div>
+                    <canvas id="monthlyChart" width="400" height="200"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Application Status</h3>
+                    </div>
+                    <canvas id="applicationChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="content-section">
+            <div class="page-header">
+                <h1 class="page-title">Admin Profile</h1>
+                <p class="page-subtitle">Manage your admin account</p>
+            </div>
+
+            <div class="chart-card">
+                <h3>Profile Information</h3>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="adminName">Name</label>
+                        <input type="text" id="adminName" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminEmail">Email</label>
+                        <input type="email" id="adminEmail" placeholder="Enter your email">
+                    </div>
+                    <button type="submit" class="action-btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Global variables
+        let currentSection = 'dashboard';
+        const token = localStorage.getItem('token');
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeNavigation();
+            loadDashboardData();
+            setupEventListeners();
+            updateNotificationCount(); // Initial count update
+        });
+
+        // Navigation
+        function initializeNavigation() {
+            const navItems = document.querySelectorAll('.nav-item[data-section]');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('data-section');
+                    showSection(section);
+                    
+                    // Update active state
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            currentSection = sectionName;
+            
+            // Load section data
+            loadSectionData(sectionName);
+        }
+
+        // Load section-specific data
+        function loadSectionData(section) {
+            switch(section) {
+                case 'dashboard':
+                    loadDashboardData();
+                    break;
+                case 'students':
+                    loadStudents();
+                    break;
+                case 'internships':
+                    loadInternships();
+                    break;
+                case 'companies':
+                    loadCompanies();
+                    break;
+                case 'applications':
+                    loadApplications();
+                    break;
+                case 'reviews':
+                    loadReviews();
+                    break;
+                case 'reports':
+                    loadReports();
+                    break;
+                case 'profile':
+                    loadProfile();
+                    break;
+            }
+        }
+
+        // Dashboard data
+        async function loadDashboardData() {
+            try {
+                const response = await fetch('/api/admin/dashboard/stats', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    updateDashboardStats(result.data);
+                    updateRecentActivity(result.data);
+                    createCharts(result.data);
+                }
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        function updateDashboardStats(data) {
+            const stats = data.stats;
+            document.getElementById('totalStudents').textContent = stats.totalStudents;
+            document.getElementById('activeInternships').textContent = stats.internships.approved;
+            document.getElementById('pendingApprovals').textContent = stats.internships.pending;
+            document.getElementById('totalApplications').textContent = stats.applications.total;
+        }
+
+        function updateRecentActivity(data) {
+            const tbody = document.getElementById('recentActivityBody');
+            const recentInternships = data.recentInternships || [];
+            const recentApplications = data.recentApplications || [];
+            
+            let html = '';
+            
+            // Add recent internships
+            recentInternships.forEach(internship => {
+                html += `
+                    <tr>
+                        <td><i class="fas fa-briefcase text-primary"></i> Internship</td>
+                        <td>${internship.title} posted by ${internship.company_name}</td>
+                        <td>${internship.company_name}</td>
+                        <td><span class="status-badge status-${internship.status}">${internship.status}</span></td>
+                        <td>${new Date(internship.created_at).toLocaleDateString()}</td>
+                    </tr>
+                `;
+            });
+            
+            // Add recent applications
+            recentApplications.forEach(application => {
+                html += `
+                    <tr>
+                        <td><i class="fas fa-file-alt text-success"></i> Application</td>
+                        <td>${application.student_name} applied for ${application.internship_title}</td>
+                        <td>${application.student_name}</td>
+                        <td><span class="status-badge status-${application.status}">${application.status}</span></td>
+                        <td>${new Date(application.applied_at).toLocaleDateString()}</td>
+                    </tr>
+                `;
+            });
+            
+            if (html === '') {
+                html = '<tr><td colspan="5" class="loading">No recent activity</td></tr>';
+            }
+            
+            tbody.innerHTML = html;
+        }
+
+        function createCharts(data) {
+            // Internship trends chart
+            const ctx1 = document.getElementById('internshipChart');
+            if (ctx1 && data.monthlyStats) {
+                new Chart(ctx1, {
+                    type: 'line',
+                    data: {
+                        labels: data.monthlyStats.map(item => item.month),
+                        datasets: [{
+                            label: 'Internships',
+                            data: data.monthlyStats.map(item => item.total),
+                            borderColor: '#2563eb',
+                            backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Quick stats
+            const quickStats = document.getElementById('quickStats');
+            if (quickStats && data.stats) {
+                const stats = data.stats;
+                quickStats.innerHTML = `
+                    <div style="margin-bottom: 1rem;">
+                        <div style="font-size: 0.875rem; color: var(--text-secondary);">Pending Internships</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--warning-color);">${stats.internships.pending}</div>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <div style="font-size: 0.875rem; color: var(--text-secondary);">Pending Applications</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--warning-color);">${stats.applications.pending}</div>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <div style="font-size: 0.875rem; color: var(--text-secondary);">Total Companies</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-color);">${stats.totalCompanies}</div>
+                    </div>
+                `;
+            }
+        }
+
+        // Load students
+        async function loadStudents() {
+            try {
+                const response = await fetch('/api/admin/students', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    renderStudentsTable(result.data.students);
+                }
+            } catch (error) {
+                console.error('Error loading students:', error);
+            }
+        }
+
+        function renderStudentsTable(students) {
+            const tbody = document.getElementById('studentsTableBody');
+            
+            if (!students.length) {
+                tbody.innerHTML = '<tr><td colspan="6">No students found</td></tr>';
+                return;
+            }
+            
+            const html = students.map((student, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${student.name}</td>
+                    <td>${student.email}</td>
+                    <td><span class="status-badge status-${student.status || 'pending'}">${student.status || 'pending'}</span></td>
+                    <td>${new Date(student.created_at).toLocaleDateString()}</td>
+                    <td>
+                        ${student.status === 'pending' ? 
+                            `<button class="action-btn btn-success" onclick="approveStudent(${student.id})">Approve</button>` :
+                            `<button class="action-btn btn-primary" onclick="approveStudent(${student.id})">Approve</button>`
+                        }
+                        <button class="action-btn btn-danger" onclick="rejectStudent(${student.id})">Reject</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            tbody.innerHTML = html;
+        }
+
+        // Load internships
+        async function loadInternships() {
+            try {
+                const response = await fetch('/api/admin/internships', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    renderInternshipsTable(result.data.internships);
+                }
+            } catch (error) {
+                console.error('Error loading internships:', error);
+            }
+        }
+
+        function renderInternshipsTable(internships) {
+            const tbody = document.getElementById('internshipsTableBody');
+            
+            if (!internships.length) {
+                tbody.innerHTML = '<tr><td colspan="7">No internships found</td></tr>';
+                return;
+            }
+            
+            const html = internships.map((internship, index) => {
+                let statusClass = '';
+                let statusText = internship.status;
+                
+                switch(internship.status) {
+                    case 'active':
+                        statusClass = 'status-approved';
+                        statusText = 'Approved';
+                        break;
+                    case 'pending':
+                        statusClass = 'status-pending';
+                        statusText = 'Pending';
+                        break;
+                    case 'rejected':
+                        statusClass = 'status-rejected';
+                        statusText = 'Rejected';
+                        break;
+                    case 'inactive':
+                        statusClass = 'status-inactive';
+                        statusText = 'Inactive';
+                        break;
+                    default:
+                        statusClass = 'status-pending';
+                        statusText = 'Pending';
+                }
+                
+                let actionBtns = '';
+                if (internship.status === 'pending') {
+                    actionBtns = `
+                        <button class="action-btn btn-success" onclick="approveInternship(${internship.id})">Approve</button>
+                        <button class="action-btn btn-danger" onclick="rejectInternship(${internship.id})">Reject</button>
+                    `;
+                } else if (internship.status === 'active') {
+                    actionBtns = `<span class="status-badge status-approved">Approved</span>`;
+                } else if (internship.status === 'rejected') {
+                    actionBtns = `<span class="status-badge status-rejected">Rejected</span>`;
+                } else {
+                    actionBtns = `<button class="action-btn btn-primary" onclick="approveInternship(${internship.id})">Approve</button>`;
+                }
+                
+                return `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${internship.title}</td>
+                        <td>${internship.company_name}</td>
+                        <td>${internship.type}</td>
+                        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                        <td>${new Date(internship.created_at).toLocaleDateString()}</td>
+                        <td>${actionBtns}</td>
+                    </tr>
+                `;
+            }).join('');
+            
+            tbody.innerHTML = html;
+        }
+
+        // Load companies
+        async function loadCompanies() {
+            try {
+                const response = await fetch('/api/admin/companies', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    renderCompaniesTable(result.data.companies);
+                }
+            } catch (error) {
+                console.error('Error loading companies:', error);
+            }
+        }
+
+        function renderCompaniesTable(companies) {
+            const tbody = document.getElementById('companiesTableBody');
+            
+            if (!companies.length) {
+                tbody.innerHTML = '<tr><td colspan="7">No companies found</td></tr>';
+                return;
+            }
+            
+            const html = companies.map((company, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${company.company_name}</td>
+                    <td>${company.name}</td>
+                    <td>${company.email}</td>
+                    <td>${company.industry || 'N/A'}</td>
+                    <td>${company.internship_count || 0}</td>
+                    <td>${new Date(company.created_at).toLocaleDateString()}</td>
+                </tr>
+            `).join('');
+            
+            tbody.innerHTML = html;
+        }
+
+        // Load applications
+        async function loadApplications() {
+            try {
+                const response = await fetch('/api/admin/applications', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    renderApplicationsTable(result.data.applications);
+                }
+            } catch (error) {
+                console.error('Error loading applications:', error);
+            }
+        }
+
+        function renderApplicationsTable(applications) {
+            const tbody = document.getElementById('applicationsTableBody');
+            
+            if (!applications.length) {
+                tbody.innerHTML = '<tr><td colspan="7">No applications found</td></tr>';
+                return;
+            }
+            
+            const html = applications.map((application, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${application.student_name}</td>
+                    <td>${application.internship_title}</td>
+                    <td>${application.company_name}</td>
+                    <td><span class="status-badge status-${application.status}">${application.status}</span></td>
+                    <td>${new Date(application.applied_at).toLocaleDateString()}</td>
+                    <td>
+                        <button class="action-btn btn-primary">View Details</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            tbody.innerHTML = html;
+        }
+
+        // Load reviews
+        async function loadReviews() {
+            await loadReviewsWithFilter('all');
+        }
+
+        async function loadReviewsWithFilter(filter) {
+            try {
+                const response = await fetch(`/api/admin/reviews?status=${filter}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    renderReviewsTable(result.data.reviews);
+                }
+            } catch (error) {
+                console.error('Error loading reviews:', error);
+            }
+        }
+
+        function renderReviewsTable(reviews) {
+            const tbody = document.getElementById('reviewsTableBody');
+            
+            if (!reviews.length) {
+                tbody.innerHTML = '<tr><td colspan="8">No reviews found</td></tr>';
+                return;
+            }
+            
+            const html = reviews.map((review, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${review.student_name}</td>
+                    <td>${review.internship_title}</td>
+                    <td>${review.company_name}</td>
+                    <td>
+                        <div class="rating">
+                            ${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}
+                        </div>
+                    </td>
+                    <td><span class="status-badge status-${review.is_approved ? 'approved' : 'pending'}">${review.is_approved ? 'Approved' : 'Pending'}</span></td>
+                    <td>${new Date(review.created_at).toLocaleDateString()}</td>
+                    <td>
+                        ${!review.is_approved ? `
+                            <button class="action-btn btn-success" onclick="approveReview(${review.id})">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="action-btn btn-danger" onclick="rejectReview(${review.id})">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        ` : `
+                            <button class="action-btn btn-info" onclick="viewReviewDetails(${review.id})">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        `}
+                    </td>
+                </tr>
+            `).join('');
+            
+            tbody.innerHTML = html;
+        }
+
+        // Approve review
+        async function approveReview(reviewId) {
+            if (!confirm('Are you sure you want to approve this review?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/reviews/${reviewId}/approve`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('Review approved successfully!');
+                    loadReviews();
+                } else {
+                    alert('Failed to approve review');
+                }
+            } catch (error) {
+                console.error('Error approving review:', error);
+                alert('Failed to approve review');
+            }
+        }
+
+        // Reject review
+        async function rejectReview(reviewId) {
+            if (!confirm('Are you sure you want to reject this review? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/reviews/${reviewId}/reject`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('Review rejected successfully!');
+                    loadReviews();
+                } else {
+                    alert('Failed to reject review');
+                }
+            } catch (error) {
+                console.error('Error rejecting review:', error);
+                alert('Failed to reject review');
+            }
+        }
+
+        // View review details
+        async function viewReviewDetails(reviewId) {
+            try {
+                const response = await fetch(`/api/admin/reviews`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    const review = result.data.reviews.find(r => r.id == reviewId);
+                    if (review) {
+                        showReviewModal(review);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading review details:', error);
+            }
+        }
+
+        // Show review modal
+        function showReviewModal(review) {
+            const modalContent = `
+                <div class="modal fade" id="reviewModal" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Review Details</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Student Information</h6>
+                                        <p><strong>Name:</strong> ${review.student_name}</p>
+                                        <p><strong>Email:</strong> ${review.student_email}</p>
+                                        <p><strong>Role:</strong> ${review.student_role}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Internship Information</h6>
+                                        <p><strong>Title:</strong> ${review.internship_title}</p>
+                                        <p><strong>Company:</strong> ${review.company_name}</p>
+                                        <p><strong>Rating:</strong> 
+                                            <span class="rating">${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <hr>
+                                <h6>Review Text</h6>
+                                <p>${review.review_text}</p>
+                                <hr>
+                                <p><strong>Submitted:</strong> ${new Date(review.created_at).toLocaleString()}</p>
+                                <p><strong>Status:</strong> <span class="status-badge status-${review.is_approved ? 'approved' : 'pending'}">${review.is_approved ? 'Approved' : 'Pending'}</span></p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Remove existing modal if any
+            const existingModal = document.getElementById('reviewModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+
+            // Add modal to body
+            document.body.insertAdjacentHTML('beforeend', modalContent);
+
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('reviewModal'));
+            modal.show();
+        }
+
+        // Load reports
+        function loadReports() {
+            // Create charts for reports section
+            const ctx1 = document.getElementById('monthlyChart');
+            const ctx2 = document.getElementById('applicationChart');
+            
+            if (ctx1) {
+                new Chart(ctx1, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Internships',
+                            data: [12, 19, 3, 5, 2, 3],
+                            backgroundColor: '#2563eb'
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            }
+            
+            if (ctx2) {
+                new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Pending', 'Accepted', 'Rejected'],
+                        datasets: [{
+                            data: [30, 50, 20],
+                            backgroundColor: ['#f59e0b', '#10b981', '#ef4444']
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            }
+        }
+
+        // Load profile
+        async function loadProfile() {
+            try {
+                const response = await fetch('/api/admin/profile', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById('adminName').value = result.data.admin.name || '';
+                    document.getElementById('adminEmail').value = result.data.admin.email || '';
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        // Action functions
+        async function approveStudent(id) {
+            if (!confirm('Approve this student?')) return;
+            
+            try {
+                await fetch(`/api/admin/students/${id}/approve`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                loadStudents();
+            } catch (error) {
+                console.error('Error approving student:', error);
+            }
+        }
+
+        async function rejectStudent(id) {
+            if (!confirm('Reject this student?')) return;
+            
+            try {
+                await fetch(`/api/admin/students/${id}/reject`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                loadStudents();
+            } catch (error) {
+                console.error('Error rejecting student:', error);
+            }
+        }
+
+        async function approveStudent(id) {
+            if (!confirm('Approve this student?')) return;
+            
+            try {
+                await fetch(`/api/admin/students/${id}/approve`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                loadStudents();
+                loadDashboardData();
+            } catch (error) {
+                console.error('Error approving student:', error);
+            }
+        }
+
+        async function rejectStudent(id) {
+            if (!confirm('Reject this student?')) return;
+            
+            try {
+                await fetch(`/api/admin/students/${id}/reject`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                loadStudents();
+                loadDashboardData();
+            } catch (error) {
+                console.error('Error rejecting student:', error);
+            }
+        }
+
+        async function approveInternship(id) {
+            if (!confirm('Approve this internship?')) return;
+            
+            try {
+                await fetch(`/api/admin/internships/${id}/approve`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                loadInternships();
+                loadDashboardData();
+            } catch (error) {
+                console.error('Error approving internship:', error);
+            }
+        }
+
+        async function rejectInternship(id) {
+            if (!confirm('Reject this internship?')) return;
+            
+            try {
+                await fetch(`/api/admin/internships/${id}/reject`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                loadInternships();
+                loadDashboardData();
+            } catch (error) {
+                console.error('Error rejecting internship:', error);
+            }
+        }
+
+        // Event listeners
+        function setupEventListeners() {
+            // Search functionality
+            document.getElementById('studentSearch')?.addEventListener('input', function() {
+                filterTable('studentsTable', this.value);
+            });
+            
+            document.getElementById('internshipSearch')?.addEventListener('input', function() {
+                filterTable('internshipsTable', this.value);
+            });
+            
+            document.getElementById('companySearch')?.addEventListener('input', function() {
+                filterTable('companiesTable', this.value);
+            });
+            
+            document.getElementById('applicationSearch')?.addEventListener('input', function() {
+                filterTable('applicationsTable', this.value);
+            });
+
+            document.getElementById('reviewSearch')?.addEventListener('input', function() {
+                filterTable('reviewsTable', this.value);
+            });
+
+            // Review filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Update active button
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Load reviews with filter
+                    loadReviewsWithFilter(filter);
+                });
+            });
+
+            // Profile form
+            document.getElementById('profileForm')?.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('adminName').value;
+                const email = document.getElementById('adminEmail').value;
+                
+                try {
+                    await fetch('/api/admin/profile', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ name, email })
+                    });
+                    alert('Profile updated successfully!');
+                } catch (error) {
+                    console.error('Error updating profile:', error);
+                    alert('Error updating profile');
+                }
+            });
+
+            // Notifications
+            document.getElementById('notificationBell')?.addEventListener('click', async function() {
+                try {
+                    const response = await fetch('/api/admin/notifications', {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        showNotifications(result.data.notifications);
+                    }
+                } catch (error) {
+                    console.error('Error loading notifications:', error);
+                }
+            });
+            
+            // Close notifications when clicking outside
+            document.addEventListener('click', function(e) {
+                const notificationBell = document.getElementById('notificationBell');
+                const notificationDropdown = document.getElementById('notificationDropdown');
+                
+                if (!notificationBell.contains(e.target) && notificationDropdown) {
+                    notificationDropdown.style.display = 'none';
+                }
+            });
+
+            // Sidebar toggle
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.querySelector('.main-content');
+
+            sidebarToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('open');
+                mainContent.classList.toggle('open'); // Add a class to main content to adjust padding
+            });
+        }
+
+        // Show notifications dropdown
+        function showNotifications(notifications) {
+            const dropdown = document.getElementById('notificationDropdown');
+            if (!dropdown) return;
+            
+            if (notifications.length === 0) {
+                dropdown.innerHTML = '<div style="padding: 1rem; text-align: center; color: var(--text-secondary);">No notifications</div>';
+            } else {
+                const html = notifications.map(notification => `
+                    <div style="padding: 1rem; border-bottom: 1px solid var(--border-color);">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">${notification.title}</div>
+                        <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.5rem;">${notification.message}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">${new Date(notification.created_at).toLocaleString()}</div>
+                    </div>
+                `).join('');
+                
+                dropdown.innerHTML = html;
+            }
+            
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        // Update notification count
+        async function updateNotificationCount() {
+            try {
+                const response = await fetch('/api/admin/notifications', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    const count = result.data.notifications.filter(n => !n.is_read).length;
+                    const badge = document.getElementById('notificationCount');
+                    if (badge) {
+                        badge.textContent = count;
+                        badge.style.display = count > 0 ? 'flex' : 'none';
+                    }
+                }
+            } catch (error) {
+                console.error('Error updating notification count:', error);
+            }
+        }
+
+        // Utility functions
+        function filterTable(tableId, searchTerm) {
+            const table = document.getElementById(tableId);
+            const rows = table.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm.toLowerCase()) ? '' : 'none';
+            });
+        }
+
+        // Make functions global
+        window.approveStudent = approveStudent;
+        window.rejectStudent = rejectStudent;
+        window.approveInternship = approveInternship;
+        window.rejectInternship = rejectInternship;
+    </script>
+</body>
+</html> 
